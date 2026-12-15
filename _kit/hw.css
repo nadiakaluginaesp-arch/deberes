@@ -323,3 +323,4 @@ body.on-cover .hw-main { max-width: none; padding: 0; }
   .hw-send-head { gap: 12px; }
   .hw-send-ico { width: 50px; height: 50px; border-radius: 16px; font-size: 28px; }
 }
+.hw-send-how { font-weight: 700; color: var(--navy, #092B42); margin: 12px 0 0; font-size: 18px; }

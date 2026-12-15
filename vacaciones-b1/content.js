@@ -1,9 +1,9 @@
-// Deberes de Navidad · B1 — contenido (generado)
+// Deberes de vacaciones · B1 — contenido (generado)
 window.HW = {
   "level": "B1",
-  "title": "Deberes de Navidad",
+  "title": "Deberes de vacaciones",
   "subtitle": "Nivel B1",
-  "intro": "¡Felices fiestas! Aquí tienes tus deberes de Navidad: lectura, audición, gramática, un correo y una presentación oral. Haz las tareas a tu ritmo, pulsa «Comprobar» y revisa tus respuestas. ¡Mucho ánimo!",
+  "intro": "¡Felices vacaciones! Aquí tienes tus deberes de vacaciones: lectura, audición, gramática, un correo y una presentación oral. Haz las tareas a tu ritmo, pulsa «Comprobar» y revisa tus respuestas. ¡Mucho ánimo!",
   "slides": [
     {
       "title": "Comprensión de lectura · Tarea 1",

@@ -1,9 +1,9 @@
 window.HW = {
   level: "A2",
-  title: "Deberes de Navidad",
+  title: "Deberes de vacaciones",
   subtitle: "Nivel A2",
-  intro: "¡Felices fiestas! Aquí tienes tus deberes de Navidad: lectura, audio, gramática y un texto para escribir. Haz las tareas, pulsa «Comprobar» y mira tus resultados.",
-  intro_ru: "С праздниками! Выполняйте задания и проверяйте себя кнопкой «Comprobar».",
+  intro: "¡Felices vacaciones! Aquí tienes tus deberes de vacaciones: lectura, audio, gramática y un texto para escribir. Haz las tareas, pulsa «Comprobar» y mira tus resultados.",
+  intro_ru: "Хороших каникул! Выполняйте задания и проверяйте себя кнопкой «Comprobar».",
   slides: [
     /* ---------- 1. DELE A2 · Comprensión de lectura · Tarea 1 ---------- */
     {

@@ -1,17 +1,15 @@
-// Deberes de Navidad · A1 — content for the self-check mini-deck (format: ../SPEC.md)
+// Deberes de vacaciones · A1 — content for the self-check mini-deck (format: ../SPEC.md)
 window.HW = {
   level: "A1",
-  title: "Deberes de Navidad",
+  title: "Deberes de vacaciones",
   subtitle: "Nivel A1",
-  intro: "¡Felices fiestas! Aquí tienes tus deberes de Navidad: lectura, audio, gramática y un correo. Haz las tareas, pulsa «Comprobar» y mira tus resultados.",
-  intro_ru: "Выполняйте задания, нажимайте «Comprobar» и проверяйте себя.",
+  intro: "Ваши домашние задания на каникулы: чтение, аудио, грамматика и письмо. Выполняйте задания, нажимайте «Comprobar» и проверяйте себя.",
   slides: [
     // ---------- 1. DELE A1 · Comprensión de lectura · Tarea 3 ----------
     {
       title: "Comprensión de lectura · Tarea 3",
       kind: "reading",
-      instructions: "Lee los anuncios de casas de vacaciones (A–J) y los textos (12–17). ¿Qué casa es buena para cada persona? Hay diez anuncios, incluido el ejemplo. Elige seis.",
-      instructions_ru: "Прочитайте объявления и подберите к каждому тексту подходящий дом.",
+      instructions: "Прочитайте объявления о домах для отдыха (A–J) и тексты (12–17). Какой дом подходит каждому человеку? Объявлений десять, включая пример. Выберите шесть.",
       blocks: [
         { type: "text", html:
           "<p><b>A · Casa El Rincón (Asturias)</b><br>Es una casa nueva que está al lado del río Sella. Tiene 3.000 m² de jardín, 4 habitaciones, 4 baños, salón y una gran cocina.</p>" +
@@ -55,10 +53,9 @@ window.HW = {
     {
       title: "Comprensión auditiva · Tarea 2",
       kind: "listening",
-      instructions: "Vas a escuchar cinco mensajes. Cada mensaje se repite dos veces. Relaciona los mensajes (6–10) con las imágenes (A–I). Hay nueve imágenes, incluido el ejemplo. Elige cinco.",
-      instructions_ru: "Послушайте пять сообщений и подберите к каждому картинку.",
+      instructions: "Вы услышите пять сообщений, каждое звучит два раза. Подберите к каждому сообщению (6–10) картинку (A–I). Картинок девять, включая пример. Выберите пять.",
       blocks: [
-        { type: "audio", src: "media/escucha-t2.m4a", note: "Cada mensaje se repite dos veces." },
+        { type: "audio", src: "media/escucha-t2.m4a", note: "Каждое сообщение звучит два раза." },
         { type: "image", src: "media/escucha-t2-imagenes.jpg", alt: "Nueve imágenes: A un taxi, B un supermercado, C una persona en un coche con un mapa, D un museo, E una tienda de coches, F una clase, G una familia en un coche, H una oficina de turismo, I una panadería", caption: "Imágenes A–I" },
         { type: "text", html: "<p><b>Ejemplo · Mensaje 0:</b> «Silencio, por favor. El examen tiene 10 preguntas.» → <b>F</b></p>" },
         { type: "match", id: "a1-ca2",
@@ -83,8 +80,7 @@ window.HW = {
     {
       title: "Ser y estar · 1",
       kind: "grammar",
-      instructions: "Completa las frases con el verbo ser o estar en presente.",
-      instructions_ru: "Вставьте ser или estar в настоящем времени.",
+      instructions: "Вставьте глагол ser или estar в настоящем времени.",
       blocks: [
         { type: "gaps", id: "a1-se1",
           html:
@@ -120,8 +116,7 @@ window.HW = {
     {
       title: "Ser y estar · 2",
       kind: "grammar",
-      instructions: "Completa las frases con el verbo ser o estar en presente.",
-      instructions_ru: "Вставьте ser или estar в настоящем времени.",
+      instructions: "Вставьте глагол ser или estar в настоящем времени.",
       blocks: [
         { type: "gaps", id: "a1-se2",
           html:
@@ -160,8 +155,7 @@ window.HW = {
     {
       title: "Ser, estar, haber",
       kind: "grammar",
-      instructions: "Completa las frases con la forma correcta de los verbos ser, estar y haber (hay).",
-      instructions_ru: "Вставьте ser, estar или hay.",
+      instructions: "Вставьте правильную форму глаголов ser, estar или haber (hay).",
       blocks: [
         { type: "gaps", id: "a1-seh",
           html:
@@ -209,8 +203,7 @@ window.HW = {
     {
       title: "Expresión escrita · Tarea 2",
       kind: "writing",
-      instructions: "Escribe un correo electrónico. Este texto no se corrige aquí: envíalo a tu profesor/a.",
-      instructions_ru: "Этот текст проверяет преподаватель.",
+      instructions: "Напишите электронное письмо. Здесь текст не проверяется автоматически — его проверит преподаватель.",
       blocks: [
         { type: "send", mode: "write", min_words: 30, max_words: 40,
           task_html:
@@ -223,8 +216,6 @@ window.HW = {
               "<li>despedirse.</li>" +
             "</ul>" +
             "<p><b>Número de palabras: entre 30 y 40.</b></p>",
-          note: "Escribe tu texto y envíalo a tu profesor/a por WhatsApp (mensaje privado).",
-          note_ru: "Напишите текст и отправьте преподавателю в личные сообщения WhatsApp."
         }
       ]
     }

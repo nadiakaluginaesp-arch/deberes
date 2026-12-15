@@ -16,7 +16,8 @@
 
   var LEVEL = String(HW.level || '').toUpperCase();
   var RU = LEVEL === 'A1' || LEVEL === 'A2';
-  var KEY = 'hw-' + (HW.id || ('navidad-' + LEVEL.toLowerCase()));
+  var RU1 = LEVEL === 'A1';   // A1: all explanations in Russian; A2: Spanish + short Russian line
+  var KEY = 'hw-' + (HW.id || ('vacaciones-' + LEVEL.toLowerCase()));
   var KIND_ICON = { reading: '📖', listening: '🎧', grammar: '✏️', writing: '✍️', other: '⭐' };
 
   document.title = (HW.title || 'Deberes') + (HW.subtitle ? ' · ' + HW.subtitle : '');
@@ -372,12 +373,12 @@
     sendTasks.push({ slideIdx: si, key: key, mode: audio ? 'audio' : 'write', title: slide.title || '' });
     if (b.task_html) box.appendChild(el('div', 'hw-text hw-task', b.task_html));
     var card = el('div', 'hw-send');
-    var title = b.note || (audio
-      ? 'Graba un audio y envíalo a tu profesor/a por WhatsApp (mensaje privado).'
-      : 'Escribe tu texto y envíalo a tu profesor/a por WhatsApp (mensaje privado).');
-    var ru = b.note_ru || (RU ? (audio
-      ? 'Запишите аудио и отправьте преподавателю в личные сообщения WhatsApp'
-      : 'Напишите текст и отправьте преподавателю в личные сообщения WhatsApp') : '');
+    var title = b.note || (RU1
+      ? (audio ? 'Запишите аудио и отправьте его преподавателю в личные сообщения WhatsApp.'
+               : 'Напишите текст и отправьте его преподавателю в личные сообщения WhatsApp.')
+      : (audio ? 'Graba un audio y envíalo a tu profesor/a por WhatsApp (mensaje privado).'
+               : 'Escribe tu texto y envíalo a tu profesor/a por WhatsApp (mensaje privado).'));
+    var ru = b.note_ru || (RU && !RU1 ? (audio ? 'Запишите аудио и отправьте преподавателю в личные сообщения WhatsApp' : 'Напишите текст и отправьте преподавателю в личные сообщения WhatsApp') : '');
     var head = el('div', 'hw-send-head');
     var txt = el('div');
     txt.appendChild(el('p', 'hw-send-title', title));
@@ -386,7 +387,7 @@
     card.appendChild(head);
     var minW = b.min_words | 0, maxW = b.max_words | 0;
     if (minW || maxW) {
-      card.appendChild(el('p', 'hw-send-words', minW && maxW ? 'Entre ' + minW + ' y ' + maxW + ' palabras.' : minW ? 'Mínimo ' + minW + ' palabras.' : 'Máximo ' + maxW + ' palabras.'));
+      card.appendChild(el('p', 'hw-send-words', RU1 ? (minW && maxW ? 'Объём: ' + minW + '–' + maxW + ' слов.' : minW ? 'Минимум ' + minW + ' слов.' : 'Максимум ' + maxW + ' слов.') : (minW && maxW ? 'Entre ' + minW + ' y ' + maxW + ' palabras.' : minW ? 'Mínimo ' + minW + ' palabras.' : 'Máximo ' + maxW + ' palabras.')));
     }
     if (!audio) {
       var d = el('div', 'hw-draft');
@@ -398,30 +399,30 @@
       var wc = el('div', 'hw-wc');
       function upd() {
         var n = countWords(ta.value);
-        wc.textContent = n + (minW ? ' / ' + minW : '') + ' palabras';
+        wc.textContent = n + (minW ? ' / ' + minW : '') + (RU1 ? ' слов' : ' palabras');
         wc.classList.toggle('enough', !!minW && n >= minW && (!maxW || n <= maxW));
       }
       ta.addEventListener('input', function () { S.draft[key] = ta.value; upd(); save(); });
       upd();
       var bar = el('div', 'hw-bar');
       var copied = el('span', 'hw-msg');
-      var bWa = btn('Enviar por WhatsApp', 'wa', function () {
-        if (!ta.value.trim()) { copied.textContent = 'Primero escribe tu texto 🙂'; return; }
-        window.open('https://wa.me/?text=' + encodeURIComponent(ta.value), '_blank', 'noopener');
-      });
-      var bCopy = btn('Copiar texto', 'ghost', function () {
-        var done = function () { copied.textContent = 'Copiado ✓'; setTimeout(function () { copied.textContent = ''; }, 2500); };
+      var bCopy = btn(RU1 ? 'Скопировать текст' : 'Copiar texto', 'wa', function () {
+        if (!ta.value.trim()) { copied.textContent = RU1 ? 'Сначала напишите текст 🙂' : 'Primero escribe tu texto 🙂'; return; }
+        var done = function () { copied.textContent = RU1 ? 'Скопировано ✓ Теперь отправьте преподавателю.' : 'Copiado ✓ Ahora envíalo a tu profesor/a.'; setTimeout(function () { copied.textContent = ''; }, 4000); };
         if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
         else { ta.select(); try { document.execCommand('copy'); } catch (e) { /* ignore */ } done(); }
       });
-      bar.append(bWa, bCopy, copied);
-      d.append(ta, wc, bar);
+      bar.append(bCopy, copied);
+      var how = el('p', 'hw-send-how', RU1 ? 'Скопируйте текст и отправьте его преподавателю, пожалуйста, — для личной проверки.'
+                                          : 'Copia el texto y envíalo a tu profesor/a, por favor, para la corrección personal.');
+      d.append(ta, wc, bar, how);
+      if (RU && !RU1) d.appendChild(el('p', 'hw-send-ru', 'Скопируйте текст и отправьте его преподавателю, пожалуйста, — для личной проверки.'));
       card.appendChild(d);
     }
     var lab = el('label', 'hw-sent');
     var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!S.send[key];
     cb.addEventListener('change', function () { S.send[key] = cb.checked; save(); });
-    lab.append(cb, el('span', '', 'Ya lo he enviado'));
+    lab.append(cb, el('span', '', RU1 ? 'Я уже отправил(а)' : 'Ya lo he enviado'));
     card.appendChild(lab);
     box.appendChild(card);
     return box;
@@ -502,7 +503,7 @@
     var logo = el('img', 'hw-cover-logo'); logo.src = KIT + 'logo.png'; logo.alt = 'Escuela Esperanza';
     inn.appendChild(logo);
     if (HW.subtitle) inn.appendChild(el('p', 'hw-cover-sub', esc(HW.subtitle)));
-    inn.appendChild(el('h1', '', esc(HW.title || 'Deberes') + '<span class="star" aria-hidden="true">✦</span>'));
+    inn.appendChild(el('h1', '', esc(HW.title || 'Deberes') + ''));
     if (HW.intro) inn.appendChild(el('div', 'hw-cover-intro', HW.intro));
     if (HW.intro_ru) inn.appendChild(el('p', 'hw-cover-ru', HW.intro_ru));
     var meta = el('div', 'hw-cover-meta');
@@ -520,7 +521,7 @@
     }
     inn.appendChild(btns);
     inn.appendChild(el('div', 'hw-cover-keys', matchMedia('(pointer: coarse)').matches ? 'Desliza ← → para pasar de pantalla' : 'Usa las flechas ← → del teclado'));
-    cover.append(snow, inn);
+    cover.append(inn);
   })();
 
   var finalEl = el('section', 'hw-slide hw-final');
@@ -558,21 +559,22 @@
         '<div class="hw-ring-n"><b>' + ok + ' / ' + total + '</b><span>respuestas correctas</span></div></div>';
     }
     h += '<h2>' + head + '</h2>';
-    h += '<p class="hw-final-sub">' + (unchecked.length ? 'Te ' + (unchecked.length === 1 ? 'queda 1 ejercicio' : 'quedan ' + unchecked.length + ' ejercicios') + ' sin comprobar' : 'Feliz Navidad y próspero Año Nuevo ✨') + '</p>';
+    h += '<p class="hw-final-sub">' + (unchecked.length ? 'Te ' + (unchecked.length === 1 ? 'queda 1 ejercicio' : 'quedan ' + unchecked.length + ' ejercicios') + ' sin comprobar' : '¡Felices vacaciones! ✨') + '</p>';
     finalEl.innerHTML = h;
 
     if (sendTasks.length) {
       var sendBox = el('div', 'hw-send hw-final-send');
       var allSent = sendTasks.every(function (t) { return S.send[t.key]; });
       sendBox.innerHTML = '<div class="hw-send-head"><div class="hw-send-ico">📲</div><div><h3>' +
-        (allSent ? '¡Todo enviado! Gracias.' : 'No olvides enviar a tu profesor/a por WhatsApp:') + '</h3>' +
-        (RU && !allSent ? '<p class="hw-send-ru">Не забудьте отправить преподавателю в WhatsApp:</p>' : '') + '</div></div>';
+        (RU1 ? (allSent ? 'Всё отправлено! Спасибо.' : 'Не забудьте отправить преподавателю в WhatsApp:')
+            : (allSent ? '¡Todo enviado! Gracias.' : 'No olvides enviar a tu profesor/a por WhatsApp:')) + '</h3>' +
+        (RU && !RU1 && !allSent ? '<p class="hw-send-ru">Не забудьте отправить преподавателю в WhatsApp:</p>' : '') + '</div></div>';
       var sl = el('div', 'hw-final-list');
       sendTasks.forEach(function (t) {
         var row = el('button', 'hw-final-row');
         row.type = 'button';
         var sent = !!S.send[t.key];
-        row.innerHTML = '<span class="ico" style="background:var(--wa-bg)">' + (t.mode === 'audio' ? '🎙️' : '✍️') + '</span><span class="t">' + esc(t.title) + '</span><span class="s ' + (sent ? 'done' : 'todo') + '">' + (sent ? '✓ enviado' : 'pendiente') + '</span>';
+        row.innerHTML = '<span class="ico" style="background:var(--wa-bg)">' + (t.mode === 'audio' ? '🎙️' : '✍️') + '</span><span class="t">' + esc(t.title) + '</span><span class="s ' + (sent ? 'done' : 'todo') + '">' + (sent ? (RU1 ? '✓ отправлено' : '✓ enviado') : (RU1 ? 'не отправлено' : 'pendiente')) + '</span>';
         row.addEventListener('click', function () { go(t.slideIdx); });
         sl.appendChild(row);
       });
